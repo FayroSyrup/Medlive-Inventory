@@ -27,3 +27,16 @@ export async function listMedicines(pharmacyId, q = "") {
   );
   return r.rows.map((m) => ({ ...m, status: stockStatus(m.total_qty, m.reorder_level) }));
 }
+
+// batches that still have stock and expire in the next 90 days, or already expired
+export async function listExpiry(pharmacyId) {
+  const r = await query(
+    `SELECT b.id, m.name, m.strength, b.batch_no, b.qty_remaining::int AS qty,
+            b.expiry_date::text AS expiry, (b.expiry_date - ${TODAY_SQL}) AS days_left
+     FROM batches b JOIN medicines m ON m.id = b.medicine_id
+     WHERE b.pharmacy_id = $1 AND b.qty_remaining > 0 AND b.expiry_date <= ${TODAY_SQL} + 90
+     ORDER BY b.expiry_date, m.name`,
+    [pharmacyId]
+  );
+  return r.rows;
+}
