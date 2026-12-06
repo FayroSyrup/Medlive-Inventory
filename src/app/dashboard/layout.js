@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { requirePage } from "@/lib/guard";
 
 // some links 404 until we build those pages in later commits
@@ -16,6 +17,7 @@ const ownerOnly = ["/dashboard/billing", "/dashboard/settings"];
 
 export default async function DashboardLayout({ children }) {
   const user = await requirePage(["owner", "staff"]);
+  if (user.role === "owner" && !user.pharmacy_id) redirect("/setup-pharmacy");
   return (
     <div className="max-w-6xl mx-auto p-4 md:flex gap-6">
       <nav aria-label="Pharmacy" className="md:w-56 mb-4 md:mb-0">
