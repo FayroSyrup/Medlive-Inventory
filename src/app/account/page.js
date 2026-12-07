@@ -48,8 +48,9 @@ export default async function AccountPage({ searchParams }) {
           <ul>{notes.map((n, i) => <li key={i}>{n.at}: {n.message}</li>)}</ul>
         </section>
       )}
-      {sp?.paid === "1" && <p role="status" className="card mb-3">OK</p>}
-      {sp?.paid === "cancelled" && <p role="status" className="card mb-3">X</p>}
+
+      {sp?.paid === "1" && <p role="status" className="card mb-3">{t["acct.paid_ok"]}</p>}
+      {sp?.paid === "cancelled" && <p role="status" className="card mb-3">{t["acct.paid_no"]}</p>}
 
       <h2 className="text-xl font-bold mb-2">{t["acct.plans"]}</h2>
       {subs.length === 0 && <p className="mb-4">{t["acct.empty"]}</p>}
@@ -60,7 +61,7 @@ export default async function AccountPage({ searchParams }) {
           <p>{t["acct.points"]}: <strong>{s.points}</strong></p>
           <div className="my-2 flex gap-2">
             <Link href={`/subscribe/${s.pharmacy_id}`} className="btn">{t["acct.renew"]}</Link>
-            <CancelPlanButton id={s.id} label={t["acct.cancel"]} />
+                        <CancelPlanButton id={s.id} label={t["acct.cancel"]} ask={t["acct.cancel_ask"]} />
           </div>
           {s.is_active && (
             <>

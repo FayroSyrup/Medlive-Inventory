@@ -26,6 +26,7 @@ export async function confirmPayment(c, paymentId) {
   const p = (await c.query("SELECT * FROM payments WHERE id=$1 FOR UPDATE", [paymentId])).rows[0];
   if (!p) throw new HttpError("Payment not found", 404);
   if (p.status === "confirmed") return p;
+  if (p.status === "rejected") throw new HttpError("This payment was rejected", 409);
   await c.query("UPDATE payments SET status='confirmed', confirmed_at=now() WHERE id=$1", [paymentId]);
 
   if (p.kind === "pharmacy_fee") {

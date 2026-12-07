@@ -39,6 +39,7 @@ export default function Pos({ medicines }) {
   const useDiscount = sub?.found && redeem > 0 ? discountForPoints(redeem) : 0;
   const total = Math.max(0, subtotal - useDiscount);
   const willEarn = sub?.found ? pointsForBill(total) : 0;
+  const badBlock = redeem > 0 && redeem % 50 !== 0;
 
   async function lookup() {
     setMsg("");
@@ -116,6 +117,7 @@ export default function Pos({ medicines }) {
             <p><strong>{sub.name}</strong> has <strong>{sub.balance}</strong> points.</p>
             <label htmlFor="redeem" className="label mt-2">Points to use (blocks of 50)</label>
             <input id="redeem" type="number" min="0" step="50" max={sub.balance} className="input" value={redeem} onChange={(e) => setRedeem(Number(e.target.value) || 0)} />
+            {badBlock && <p role="alert" className="text-red-700">Points are used in blocks of 50.</p>}
             {redeem > 0 && (
               <>
                 <button onClick={sendOtp} className="btn btn-light my-2">Send code to customer</button>
@@ -133,7 +135,7 @@ export default function Pos({ medicines }) {
           {sub?.found && <p>Points this bill will earn: {willEarn}</p>}
         </div>
         {msg && <p role="status" className="my-2">{msg}</p>}
-        <button onClick={checkout} disabled={cart.length === 0} className="btn mt-2">Complete bill</button>
+        <button onClick={checkout} disabled={cart.length === 0 || badBlock} className="btn mt-2">Complete bill</button>
 
         {receipt && (
           <div role="status" className="mt-4 p-3 bg-green-50 border border-green-700 rounded">

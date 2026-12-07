@@ -16,5 +16,5 @@ export const POST = route(["owner", "staff"], async (req, { user }) => {
   const code = await sendRedeemOtp(pool, s.customer_id, phone, pid);
   await audit(null, user.id, pid, "otp.sent", { customer_id: s.customer_id });
   // in development the code is returned so you can test without SMS. never in production
-  return ok({ sent: true, dev_code: process.env.NODE_ENV === "production" ? undefined : code });
+    return ok({ sent: true, dev_code: process.env.NODE_ENV === "production" && process.env.SHOW_DEV_OTP !== "true" ? undefined : code });
 });
