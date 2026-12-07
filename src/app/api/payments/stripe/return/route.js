@@ -1,14 +1,14 @@
 import { NextResponse } from "next/server";
 import { withTx } from "@/lib/db";
 import { route } from "@/lib/api";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { confirmPayment } from "@/lib/payments";
 
 // Stripe sends the user back here. we ask Stripe if it was really paid, then confirm
 export const GET = route(["owner", "customer"], async (req, { user }) => {
   const url = new URL(req.url);
   const home = user.role === "owner" ? "/dashboard/billing" : "/account";
-  const session = await stripe.checkout.sessions.retrieve(url.searchParams.get("session_id"));
+  const session = await getStripe().checkout.sessions.retrieve(url.searchParams.get("session_id"));
 
   if (session.payment_status !== "paid") {
     return NextResponse.redirect(new URL(`${home}?paid=cancelled`, url.origin));

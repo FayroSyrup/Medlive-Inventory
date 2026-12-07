@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { query } from "@/lib/db";
 import { route, ok, fail } from "@/lib/api";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { buildPaymentRequest } from "@/lib/payments";
 
 const schema = z.object({ kind: z.string(), pharmacy_id: z.coerce.number().optional(), consent: z.boolean().optional() });
@@ -21,7 +21,7 @@ export const POST = route(["owner", "customer"], async (req, { user }) => {
     "INSERT INTO payments(kind, payer_id, pharmacy_id, amount, method) VALUES($1,$2,$3,$4,'card_test') RETURNING id",
     [pay.kind, user.id, pay.pharmacyId, pay.amount]
   );
-  const session = await stripe.checkout.sessions.create({
+  const session = await getStripe().checkout.sessions.create({
     mode: "payment",
     line_items: [{
       quantity: 1,
