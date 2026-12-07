@@ -7,11 +7,18 @@ import LanguageToggle from "./LanguageToggle";
 export default async function Navbar({ lang, t }) {
   const user = await getUser();
   return (
-    <header className="bg-white border-b border-gray-300">
-      <nav aria-label="Main" className="max-w-6xl mx-auto flex flex-wrap items-center gap-4 p-4">
-        <Link href="/" className="font-bold text-blue-800 text-xl">Medlive</Link>
+    <header className="site-header">
+      <nav aria-label="Main" className="nav">
+        <Link href="/" className="brand">
+          <span className="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3.5" strokeLinecap="round">
+              <path d="M12 4v16M4 12h16" />
+            </svg>
+          </span>
+          Medlive
+        </Link>
         <Link href="/search">{t["nav.find"]}</Link>
-        <span className="flex-1" />
+        <span className="spacer" />
         <LanguageToggle lang={lang} />
         {user ? (
           <>

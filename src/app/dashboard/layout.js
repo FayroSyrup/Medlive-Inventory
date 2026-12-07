@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requirePage } from "@/lib/guard";
 
-// some links 404 until we build those pages in later commits
 const links = [
   ["/dashboard", "Overview"],
   ["/dashboard/medicines", "Medicines and stock"],
@@ -20,14 +19,12 @@ export default async function DashboardLayout({ children }) {
   if (user.role === "owner" && !user.pharmacy_id) redirect("/setup-pharmacy");
   return (
     <div className="max-w-6xl mx-auto p-4 md:flex gap-6">
-      <nav aria-label="Pharmacy" className="md:w-56 mb-4 md:mb-0">
-        <ul className="flex md:block flex-wrap gap-2">
+      <nav aria-label="Pharmacy" className="md:w-60 mb-4 md:mb-0 md:shrink-0">
+        <ul className="sidebar flex md:block flex-wrap gap-1">
           {links
             .filter(([href]) => user.role === "owner" || !ownerOnly.includes(href))
             .map(([href, label]) => (
-              <li key={href} className="md:mb-1">
-                <Link href={href} className="block px-3 py-2 rounded hover:bg-blue-100">{label}</Link>
-              </li>
+              <li key={href}><Link href={href} className="side-link">{label}</Link></li>
             ))}
         </ul>
       </nav>

@@ -9,9 +9,9 @@ export default function LanguageToggle({ lang }) {
     router.refresh();
   }
   return (
-    <div role="group" aria-label="Language" className="flex gap-1">
-      <button onClick={() => pick("bn")} aria-pressed={lang === "bn"} className={`btn ${lang === "bn" ? "" : "btn-light"}`} lang="bn">বাংলা</button>
-      <button onClick={() => pick("en")} aria-pressed={lang === "en"} className={`btn ${lang === "en" ? "" : "btn-light"}`} lang="en">English</button>
+    <div role="group" aria-label="Language" className="lang">
+      <button onClick={() => pick("bn")} aria-pressed={lang === "bn"} lang="bn">বাংলা</button>
+      <button onClick={() => pick("en")} aria-pressed={lang === "en"} lang="en">English</button>
     </div>
   );
 }

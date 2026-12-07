@@ -16,11 +16,12 @@ export default async function RootLayout({ children }) {
   return (
     <html lang={lang}>
       <body className={bn.variable}>
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-3 focus:bg-white">
-          {t["nav.skip"]}
-        </a>
+        <a href="#main" className="skip-link">{t["nav.skip"]}</a>
         <Navbar lang={lang} t={t} />
         <main id="main">{children}</main>
+        <footer className="footer">
+          <p>&copy; Medlive Inventory | CSE495, East West University</p>
+        </footer>
       </body>
     </html>
   );
