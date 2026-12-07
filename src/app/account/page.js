@@ -34,9 +34,20 @@ export default async function AccountPage({ searchParams }) {
     [user.id]
   )).rows;
 
+  const notes = (await query(
+    `SELECT message, to_char(created_at AT TIME ZONE 'Asia/Dhaka','YYYY-MM-DD') AS at
+     FROM notifications WHERE customer_id = $1 ORDER BY id DESC LIMIT 5`, [user.id]
+  )).rows;
+
   return (
     <div>
       <h1 className="text-2xl font-bold mb-4">{t["acct.title"]}</h1>
+      {notes.length > 0 && (
+        <section className="card mb-4">
+          <h2 className="font-bold mb-2">{t["acct.reminders"]}</h2>
+          <ul>{notes.map((n, i) => <li key={i}>{n.at}: {n.message}</li>)}</ul>
+        </section>
+      )}
       {sp?.paid === "1" && <p role="status" className="card mb-3">OK</p>}
       {sp?.paid === "cancelled" && <p role="status" className="card mb-3">X</p>}
 
