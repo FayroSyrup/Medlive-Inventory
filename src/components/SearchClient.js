@@ -49,9 +49,21 @@ export default function SearchClient({ t, isCustomer }) {
 
   return (
     <div>
-      <form onSubmit={search} className="card mb-4">
+      <form onSubmit={search} autoComplete="off" className="card mb-4">
         <label htmlFor="q" className="label">{t["search.title"]}</label>
-        <input id="q" className="input mb-3" placeholder={t["search.placeholder"]} value={q} onChange={(e) => setQ(e.target.value)} required minLength={2} />
+        <input
+          id="q"
+          name="medicine-query"
+          type="search"
+          autoComplete="off"
+          spellCheck={false}
+          className="input mb-3"
+          placeholder={t["search.placeholder"]}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          required
+          minLength={2}
+        />
         <div className="flex flex-wrap gap-3 items-end">
           <button type="button" onClick={locate} className="btn btn-light">{t["search.locate"]}{me ? " \u2713" : ""}</button>
           <div>
