@@ -12,6 +12,7 @@ export default function SearchClient({ t, isCustomer }) {
   const [results, setResults] = useState(null);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showMap, setShowMap] = useState(false);
 
   function locate() {
     setMsg("");
@@ -89,7 +90,13 @@ export default function SearchClient({ t, isCustomer }) {
               </li>
             ))}
           </ul>
-          <MapView markers={markers} me={me} height={420} />
+          <div>
+            {showMap ? (
+              <MapView markers={markers} me={me} height={420} />
+            ) : (
+              <button type="button" onClick={() => setShowMap(true)} className="btn btn-light">{t["search.map"]}</button>
+            )}
+          </div>
         </div>
       )}
     </div>

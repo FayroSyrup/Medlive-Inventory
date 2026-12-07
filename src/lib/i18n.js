@@ -1,3 +1,4 @@
+
 import { cookies } from "next/headers";
 
 const en = {
@@ -19,6 +20,7 @@ const en = {
   "auth.owner": "pharmacy owner",
   "auth.register_btn": "Create account",
   "auth.login_btn": "Log in",
+
   "search.title": "Find medicine",
   "search.placeholder": "Medicine name (English or Bangla)",
   "search.button": "Search",
@@ -32,18 +34,23 @@ const en = {
   "search.subscribe": "Subscribe",
   "search.call": "Call",
   "search.locating": "Could not get your location. Search without it or allow location in your browser.",
+  "search.map": "Show map",
+
   "status.available": "Available",
   "status.low": "Low stock",
   "status.out": "Out of stock",
+
   "sub.title": "Monthly plan at",
   "sub.price": "BDT 99 per month",
   "sub.benefits": "Save your regular medicines once. The pharmacy keeps them ready and sends you a refill reminder every month. Earn 1 point for every BDT 100 you spend there. 50 points = BDT 50 off.",
   "sub.consent": "I agree that this pharmacy can see my regular medicine list. I can cancel and delete it any time.",
+
   "pay.method": "Payment method",
   "pay.trx": "Transaction ID",
   "pay.submit": "Send payment",
   "pay.card": "Pay by card (test mode)",
   "pay.saved": "Payment saved. It becomes active after Medlive confirms it.",
+
   "acct.title": "My account",
   "acct.plans": "My plans",
   "acct.points": "Points",
@@ -81,6 +88,7 @@ const bn = {
   "auth.owner": "ফার্মেসি মালিক",
   "auth.register_btn": "অ্যাকাউন্ট খুলুন",
   "auth.login_btn": "লগইন করুন",
+
   "search.title": "ওষুধ খুঁজুন",
   "search.placeholder": "ওষুধের নাম (ইংরেজি বা বাংলা)",
   "search.button": "খুঁজুন",
@@ -94,18 +102,23 @@ const bn = {
   "search.subscribe": "সাবস্ক্রাইব",
   "search.call": "কল করুন",
   "search.locating": "আপনার অবস্থান পাওয়া যায়নি। অবস্থান ছাড়াই খুঁজুন অথবা ব্রাউজারে অবস্থান চালু করুন।",
+  "search.map": "মানচিত্র দেখুন",
+
   "status.available": "পাওয়া যাচ্ছে",
   "status.low": "অল্প আছে",
   "status.out": "নেই",
+
   "sub.title": "মাসিক প্ল্যান:",
   "sub.price": "প্রতি মাসে ৯৯ টাকা",
   "sub.benefits": "আপনার নিয়মিত ওষুধের তালিকা একবার সংরক্ষণ করুন। ফার্মেসি ওষুধগুলো প্রস্তুত রাখবে এবং প্রতি মাসে রিফিলের রিমাইন্ডার পাঠাবে। সেখানে প্রতি ১০০ টাকায় ১ পয়েন্ট পাবেন। ৫০ পয়েন্ট = ৫০ টাকা ছাড়।",
   "sub.consent": "আমি সম্মতি দিচ্ছি যে এই ফার্মেসি আমার নিয়মিত ওষুধের তালিকা দেখতে পারবে। আমি যেকোনো সময় বাতিল করে তালিকা মুছে ফেলতে পারব।",
+
   "pay.method": "পেমেন্ট পদ্ধতি",
   "pay.trx": "ট্রান্সঅ্যাকশন আইডি",
   "pay.submit": "পেমেন্ট জমা দিন",
   "pay.card": "কার্ডে পেমেন্ট (টেস্ট মোড)",
   "pay.saved": "পেমেন্ট জমা হয়েছে। Medlive নিশ্চিত করলে চালু হবে।",
+
   "acct.title": "আমার অ্যাকাউন্ট",
   "acct.plans": "আমার প্ল্যান",
   "acct.points": "পয়েন্ট",
@@ -124,13 +137,13 @@ const bn = {
   "acct.reminders": "রিমাইন্ডার",
 };
 
-// customer pages default to Bangla
+// Customer pages default to Bangla
 export async function getLang() {
   const v = (await cookies()).get("lang")?.value;
   return v === "en" ? "en" : "bn";
 }
 
-// plain object. use it like t["nav.find"]. missing Bangla keys fall back to English
+// Plain object. Missing Bangla keys fall back to English.
 export async function getDict(lang) {
   const l = lang || (await getLang());
   return l === "bn" ? { ...en, ...bn } : en;

@@ -27,3 +27,15 @@ body {
 .card { background: #fff; border: 1px solid #d1d5db; border-radius: 0.75rem; padding: 1rem; }
 .table { width: 100%; border-collapse: collapse; }
 .table th, .table td { text-align: left; padding: 0.5rem; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+
+/* large tap targets */
+.btn, .input, select { min-height: 44px; }
+a { text-decoration: underline; text-underline-offset: 2px; }
+a.btn { text-decoration: none; }
+
+/* text can be zoomed to 200 percent without sideways scroll */
+img, table, iframe { max-width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
