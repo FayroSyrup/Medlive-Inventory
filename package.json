@@ -10,7 +10,8 @@
     "migrate": "node --env-file=.env.local scripts/migrate.mjs",
     "seed:admin": "node --env-file=.env.local scripts/seed-admin.mjs",
     "test": "node --test",
-    "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs"
+    "seed:demo": "node --env-file=.env.local scripts/seed-demo.mjs",
+    "seed:pharmacies": "node --env-file=.env.local scripts/seed-pharmacies.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
