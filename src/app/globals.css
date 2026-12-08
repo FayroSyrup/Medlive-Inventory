@@ -133,3 +133,35 @@ a { color: var(--blue-700); text-underline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* form helpers */
+.req { color: #dc2626; font-weight: 800; }
+.hint { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+.field-error { color: #b91c1c; font-size: 0.92rem; margin-top: 0.25rem; }
+.input[aria-invalid="true"] { border-color: #dc2626; }
+.pw-wrap { position: relative; }
+.pw-wrap .input { padding-right: 3rem; }
+.pw-toggle {
+  position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 0.5rem;
+}
+.pw-toggle:hover { background: var(--blue-50); color: var(--blue-700); }
+.linklike { background: none; border: 0; padding: 0; color: var(--blue-700); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; text-align: left; }
+.thumb { max-width: 12rem; width: 100%; border-radius: 0.75rem; border: 1px solid var(--line); }
+
+/* login and signup screens */
+.auth-page { min-height: calc(100vh - 4.2rem); display: grid; grid-template-columns: 1fr; background: linear-gradient(180deg, #eef4ff, #f8faff); }
+@media (min-width: 56rem) { .auth-page { grid-template-columns: 1.05fr 1fr; } }
+.auth-art {
+  display: none; flex-direction: column; justify-content: center; gap: 1rem; padding: 3rem; color: #fff;
+  background: radial-gradient(circle at 20% 10%, rgba(96, 165, 250, 0.6), transparent 45%),
+              linear-gradient(135deg, #1e3a8a, #4338ca 60%, #0f766e);
+}
+@media (min-width: 56rem) { .auth-art { display: flex; } }
+.auth-art svg { width: 100%; max-width: 30rem; margin: 0 auto; }
+.auth-art h2 { font-size: 2rem; font-weight: 800; line-height: 1.3; }
+.auth-art p { color: #e0e7ff; font-size: 1.1rem; }
+.auth-panel { display: grid; place-items: center; padding: 2rem 1rem; }
+.auth-card { width: 100%; max-width: 28rem; background: #fff; border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.75rem; box-shadow: 0 20px 40px rgba(30, 58, 138, 0.12); }
+.auth-card h1 { font-size: 1.7rem; font-weight: 800; color: var(--blue-900); margin-bottom: 1rem; }
