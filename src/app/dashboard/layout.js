@@ -2,17 +2,20 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requirePage } from "@/lib/guard";
 
+// the Medicine requests page is built in commit 35
 const links = [
   ["/dashboard", "Overview"],
   ["/dashboard/medicines", "Medicines and stock"],
   ["/dashboard/expiry", "Expiry"],
   ["/dashboard/sales/new", "New bill"],
   ["/dashboard/sales", "Bills"],
+  ["/dashboard/requests", "Medicine requests"],
   ["/dashboard/subscribers", "Subscribers"],
+  ["/dashboard/documents", "Documents"],
   ["/dashboard/billing", "Billing"],
   ["/dashboard/settings", "Settings"],
 ];
-const ownerOnly = ["/dashboard/billing", "/dashboard/settings"];
+const ownerOnly = ["/dashboard/documents", "/dashboard/billing", "/dashboard/settings"];
 
 export default async function DashboardLayout({ children }) {
   const user = await requirePage(["owner", "staff"]);
