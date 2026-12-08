@@ -6,8 +6,9 @@ import MapView from "@/components/MapView";
 import { send } from "@/lib/client";
 
 const BLANK = { name: "", license_no: "", address: "", area: "", phone: "", lat: 23.8103, lng: 90.4125, visibility: "status" };
+const names = { name: "name", license_no: "licence number", address: "address", area: "area", phone: "phone", lat: "map point", lng: "map point" };
 
-export default function PharmacyForm({ initial, isNew }) {
+export default function PharmacyForm({ initial, isNew, pending, verified }) {
   const router = useRouter();
   const [f, setF] = useState(initial || BLANK);
   const [msg, setMsg] = useState("");
@@ -28,13 +29,24 @@ export default function PharmacyForm({ initial, isNew }) {
     const { ok, data } = await send("/api/pharmacy", body, isNew ? "POST" : "PATCH");
     if (!ok) return setMsg(data.error);
     if (isNew) {
-      router.push("/dashboard");
+      router.push("/dashboard/documents"); // next step: upload the licences
       router.refresh();
-    } else setMsg("Saved");
+      return;
+    }
+    setMsg(data.pending ? "Sent to the admin for approval. Your current details stay until it is approved." : "Saved");
+    router.refresh();
   }
 
   return (
     <form onSubmit={save} className="card">
+      {pending && (
+        <p role="status" className="card mb-3">
+          Waiting for admin approval: {[...new Set(Object.keys(pending).map((k) => names[k]))].join(", ")}.
+        </p>
+      )}
+      {!isNew && verified && (
+        <p className="hint mb-3">Changes to name, licence number, address, area, phone and map point need admin approval. Visibility changes apply at once.</p>
+      )}
       <Field label="Pharmacy name" name="name" value={f.name} onChange={set("name")} required />
       <Field label="Drug licence number" name="license_no" value={f.license_no} onChange={set("license_no")} required />
       <Field label="Address" name="address" value={f.address} onChange={set("address")} required />
@@ -54,7 +66,7 @@ export default function PharmacyForm({ initial, isNew }) {
         ))}
       </fieldset>
 
-      <p className="label">Shop location (click the map to move the red point)</p>
+      <p className="label">Shop location (click the exact shop on the map to move the red point)</p>
       <MapView picked={picked} onPick={(lat, lng) => setF((old) => ({ ...old, lat, lng }))} />
       <button type="button" onClick={useMyLocation} className="btn btn-light my-2">Use my current location</button>
       <p className="text-sm mb-3">Latitude {Number(f.lat).toFixed(5)}, longitude {Number(f.lng).toFixed(5)}</p>

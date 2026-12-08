@@ -49,11 +49,36 @@ export const PATCH = route(["owner"], async (req, { user }) => {
   const parsed = schema.safeParse(await req.json());
   if (!parsed.success) return fail(parsed.error.issues[0].message);
   const d = parsed.data;
-  await query(
-    `UPDATE pharmacies SET name=$1, license_no=$2, address=$3, area=$4, phone=$5, lat=$6, lng=$7, visibility=$8
-     WHERE id=$9 AND owner_id=$10`,
-    [d.name, d.license_no, d.address, d.area, normalizePhone(d.phone), d.lat, d.lng, d.visibility, id, user.id]
-  );
-  await audit(null, user.id, id, "pharmacy.update", { visibility: d.visibility });
-  return ok({ saved: true });
+
+  const cur = (await query(
+    "SELECT name, license_no, address, area, phone, lat, lng, verified FROM pharmacies WHERE id=$1", [id]
+  )).rows[0];
+  const next = {
+    name: d.name, license_no: d.license_no, address: d.address, area: d.area,
+    phone: normalizePhone(d.phone), lat: d.lat, lng: d.lng,
+  };
+  const changed = Object.keys(next).filter((k) => String(cur[k]) !== String(next[k]));
+
+  // visibility is the owner's own choice, so it applies at once
+  await query("UPDATE pharmacies SET visibility=$1 WHERE id=$2", [d.visibility, id]);
+  if (changed.length === 0) return ok({ saved: true, pending: false });
+
+  // not approved yet: the admin will see everything at approval, so edit freely
+  if (!cur.verified) {
+    await query(
+      `UPDATE pharmacies SET name=$1, license_no=$2, address=$3, area=$4, phone=$5, lat=$6, lng=$7 WHERE id=$8`,
+      [next.name, next.license_no, next.address, next.area, next.phone, next.lat, next.lng, id]
+    );
+    await audit(null, user.id, id, "pharmacy.update", { fields: changed });
+    return ok({ saved: true, pending: false });
+  }
+
+  // approved: ask the admin. a new request replaces the old waiting one
+  const changes = Object.fromEntries(changed.map((k) => [k, next[k]]));
+  await withTx(async (c) => {
+    await c.query("UPDATE pharmacy_change_requests SET status='cancelled' WHERE pharmacy_id=$1 AND status='pending'", [id]);
+    await c.query("INSERT INTO pharmacy_change_requests(pharmacy_id, requested_by, changes) VALUES($1,$2,$3)", [id, user.id, changes]);
+    await audit(c, user.id, id, "pharmacy.change_request", { fields: changed });
+  });
+  return ok({ saved: true, pending: true });
 });
